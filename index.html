@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071a35">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Award Value Pro">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>Award Value Pro V3</title>
+<style>
+:root{--navy:#071a35;--blue:#145bd7;--cyan:#65d5ff;--ink:#132238;--muted:#63738a;--bg:#f3f6fb;--line:#e2e9f2;--white:#fff;--green:#087d59;--red:#bd3c43}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,#06162d,#123f7d);color:white;padding:20px max(18px,env(safe-area-inset-left));padding-top:calc(18px + env(safe-area-inset-top))}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:52px;height:52px;border-radius:13px;box-shadow:0 4px 14px #0005}.brand h1{font-size:21px;margin:0}.brand p{margin:3px 0 0;color:#c9ddf8;font-size:12px}
+nav{display:flex;gap:8px;overflow:auto;padding:12px 14px;background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{border:0;background:#eef3fa;color:#36506f;border-radius:20px;padding:9px 13px;white-space:nowrap;font-weight:650}
+nav button.active{background:var(--navy);color:white}
+main{max-width:980px;margin:auto;padding:16px 14px 45px}.panel{display:none}.panel.active{display:block}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 3px 12px #16345b08}
+h2{font-size:19px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+label{display:block;color:#50627a;font-size:12px;font-weight:650;margin:0 0 5px}
+input,select{width:100%;padding:12px;border:1px solid #d7e0ec;border-radius:10px;background:#fff;color:var(--ink);font:inherit;min-width:0}
+input:focus,select:focus{outline:2px solid #9cc5ff;border-color:var(--blue)}
+.field{min-width:0}.wide{grid-column:1/-1}
+button.primary{background:var(--blue);color:white;border:0;border-radius:11px;padding:12px 16px;font-weight:700}
+button.secondary{background:#edf3fb;color:#16447e;border:0;border-radius:10px;padding:10px 13px;font-weight:650}
+button.danger{background:#fff0f0;color:#a22b32;border:0;border-radius:9px;padding:8px 10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.result{background:linear-gradient(135deg,#071a35,#164b91);color:white;border-radius:15px;padding:17px;margin-top:14px}
+.result .big{font-size:31px;font-weight:800;letter-spacing:-.7px}.result small{color:#c5d9f6}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.metric{background:#ffffff16;border-radius:10px;padding:10px}.metric b{display:block;font-size:16px;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:#5d6d83;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.segment{display:grid;grid-template-columns:1fr 1fr 1fr 34px;gap:8px;align-items:end;margin:10px 0;padding:10px;background:#f6f8fc;border-radius:11px}
+.segment button{height:40px}.pill{display:inline-block;background:#eaf5ff;color:#14539a;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700}
+.note{font-size:12px;color:var(--muted);line-height:1.5}.good{color:var(--green)}.bad{color:var(--red)}
+footer{text-align:center;color:#8290a3;font-size:11px;padding:20px}
+@media(max-width:600px){.grid3{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr 1fr}.segment{grid-template-columns:1fr 1fr}.segment button{grid-column:2}.brand h1{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="./icon-192.png" alt="Award Value Pro airplane icon"><div><h1>Award Value Pro <span style="color:#8ddfff">V3</span></h1><p>Airline award valuation · transfer strategy · mileage earning</p></div></div></header>
+<nav>
+<button class="active" data-tab="award">Award Calculator</button><button data-tab="transfer">Transfer Optimizer</button><button data-tab="earn">Mileage Earnings</button><button data-tab="history">Saved Results</button>
+</nav>
+<main>
+<section id="award" class="panel active">
+<div class="card"><h2>Compare cash vs. award</h2><p class="sub">Calculate net cents per mile, including taxes, fees and the value of miles you could have earned by paying cash.</p>
+<div class="grid">
+<div class="field"><label>Cash ticket price (USD)</label><input id="cash" type="number" min="0" step="0.01" value="1200"></div>
+<div class="field"><label>Award miles required</label><input id="miles" type="number" min="0" value="70000"></div>
+<div class="field"><label>Award taxes & fees (USD)</label><input id="awardFees" type="number" min="0" step="0.01" value="120"></div>
+<div class="field"><label>Cash-ticket miles you would earn</label><input id="earnedMiles" type="number" min="0" value="6000"></div>
+<div class="field"><label>Value of earned miles (¢ each)</label><input id="earnedValue" type="number" min="0" step=".1" value="1.4"></div>
+<div class="field"><label>Your target value (¢ per mile)</label><input id="target" type="number" min="0" step=".1" value="1.5"></div>
+</div>
+<div class="actions"><button class="primary" id="calcAward">Calculate award value</button><button class="secondary" id="saveAward">Save result</button></div>
+<div id="awardResult" class="result"><small>NET AWARD VALUE</small><div class="big">—</div><small>Enter your itinerary and calculate.</small></div>
+</div>
+<div class="card"><h2>Connected itinerary distance</h2><p class="sub">Add every flight segment. Distances are calculated independently using the great-circle formula when airport coordinates are known or supplied.</p>
+<div id="segments"></div><div class="actions"><button class="secondary" id="addSegment">+ Add flight segment</button><button class="secondary" id="calcDistance">Calculate total distance</button></div><p id="distanceResult" class="note">Known airport coordinates include common hubs. For other airports, enter latitude/longitude in decimal degrees.</p>
+</div>
+</section>
+<section id="transfer" class="panel">
+<div class="card"><h2>Transfer bonus optimizer</h2><p class="sub">Compare transferable points required after a bonus, plus any transfer fee or cash surcharge.</p>
+<div class="grid">
+<div class="field"><label>Target airline miles needed</label><input id="targetMiles" type="number" value="70000"></div>
+<div class="field"><label>Transfer ratio (points : miles)</label><input id="ratio" type="number" step=".01" value="1"></div>
+<div class="field"><label>Transfer bonus (%)</label><input id="bonus" type="number" step=".5" value="30"></div>
+<div class="field"><label>Transfer fee / surcharge (USD)</label><input id="transferFee" type="number" step=".01" value="0"></div>
+<div class="field"><label>Value of bank points (¢ each)</label><input id="pointValue" type="number" step=".1" value="1.5"></div>
+<div class="field"><label>Program / transfer note</label><input id="program" type="text" value="Flexible points"></div>
+</div><div class="actions"><button class="primary" id="calcTransfer">Optimize transfer</button></div><div id="transferResult" class="result"><small>POINTS REQUIRED</small><div class="big">—</div></div>
+</div>
+<div class="card"><h2>Transfer partner reference</h2><p class="sub">Starting-point list for comparing common programs. Confirm live ratios, eligibility and transfer times with the issuer before transferring.</p>
+<div class="grid"><div class="field"><label>Bank currency</label><select id="bank"><option>Amex Membership Rewards</option><option>Chase Ultimate Rewards</option><option>Citi ThankYou Points</option><option>Bilt Rewards</option><option>Capital One Miles</option></select></div><div class="field"><label>Airline program</label><select id="airline"><option>Air Canada Aeroplan</option><option>Air France-KLM Flying Blue</option><option>British Airways Avios</option><option>Singapore KrisFlyer</option><option>Virgin Atlantic Flying Club</option><option>Qatar Airways Privilege Club</option><option>American AAdvantage</option><option>Delta SkyMiles</option></select></div></div><p class="note">American AAdvantage generally has limited direct bank-transfer access; Bilt and eligible partner pathways may differ. Do not assume every pairing is available.</p></div>
+</section>
+<section id="earn" class="panel">
+<div class="card"><h2>Flight mileage & loyalty earnings</h2><p class="sub">Estimate earnings using a revenue-based or distance/booking-class model. Enter the applicable earning rate from the operating or marketing carrier's current chart.</p>
+<div class="grid">
+<div class="field"><label>Program</label><select id="earnProgram"><option>American AAdvantage</option><option>Delta SkyMiles</option><option>Other / partner program</option></select></div>
+<div class="field"><label>Earning model</label><select id="earningModel"><option value="revenue">Revenue-based</option><option value="distance">Distance / booking class</option></select></div>
+<div class="field"><label>Elite status bonus (%)</label><input id="eliteBonus" type="number" value="40"></div>
+<div class="field"><label>Eligible ticket spend (USD)</label><input id="eligibleSpend" type="number" value="850"></div>
+<div class="field"><label>Revenue earning rate (miles per USD)</label><input id="revRate" type="number" step=".1" value="5"></div>
+<div class="field"><label>Flight distance (miles)</label><input id="flightDistance" type="number" value="9000"></div>
+<div class="field"><label>Partner / booking-class base rate (%)</label><input id="partnerRate" type="number" value="100"></div>
+<div class="field"><label>Segments in itinerary</label><input id="segmentCount" type="number" min="1" value="2"></div>
+<div class="field"><label>Additional fixed bonus miles</label><input id="fixedBonus" type="number" value="0"></div>
+</div><div class="actions"><button class="primary" id="calcEarn">Estimate earnings</button></div><div id="earnResult" class="result"><small>ESTIMATED EARNINGS</small><div class="big">—</div></div>
+<p class="note">For partner tickets, enter the applicable distance-based percentage and confirm whether the carrier awards redeemable miles, Loyalty Points, Medallion Qualification Dollars, or another metric. Elite bonuses and qualifying-point rules can differ.</p>
+</div>
+</section>
+<section id="history" class="panel">
+<div class="card"><h2>Saved award comparisons</h2><p class="sub">Saved locally on this device. Export a CSV for your records.</p><div class="actions"><button class="secondary" id="exportCsv">Export CSV</button><button class="danger" id="clearHistory">Clear history</button></div><div style="overflow:auto;margin-top:12px"><table><thead><tr><th>Date</th><th>Cash</th><th>Award miles</th><th>Fees</th><th>Net value</th></tr></thead><tbody id="historyRows"><tr><td colspan="5" class="note">No saved comparisons yet.</td></tr></tbody></table></div></div>
+</section>
+<footer>Award Value Pro V3 · Calculations are estimates; verify program rules before booking or transferring.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), num=id=>Math.max(0,Number($(id).value)||0), fmt=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(n), usd=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2});
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')}));
+let lastAward=null;
+function awardCalc(){const cash=num('cash'),miles=num('miles'),fees=num('awardFees'),earned=num('earnedMiles'),ev=num('earnedValue')/100,target=num('target')/100;if(!miles){$('awardResult').innerHTML='<small>Enter a non-zero award mileage amount.</small>';return}
+const netSavings=cash-fees-(earned*ev),cpm=netSavings/miles*100,vsCash=cash-fees,breakEven=miles*target;
+lastAward={date:new Date().toISOString(),cash,miles,fees,netValue:cpm,earned,netSavings};
+$('awardResult').innerHTML=`<small>NET AWARD VALUE</small><div class="big">${cpm.toFixed(2)}¢ / mile</div><div class="metrics"><div class="metric"><small>Net cash avoided</small><b>${usd(netSavings)}</b></div><div class="metric"><small>Cash less award fees</small><b>${usd(vsCash)}</b></div><div class="metric"><small>Target miles needed</small><b>${fmt(breakEven)}</b></div></div><p style="margin:12px 0 0;color:#d8e9ff">${cpm>=num('target')?'Above':'Below'} your ${num('target').toFixed(1)}¢ target. ${cpm>=num('target')?'Potentially attractive redemption.':'Consider paying cash or comparing another award.'}</p>`}
+$('calcAward').onclick=awardCalc;
+$('saveAward').onclick=()=>{if(!lastAward)awardCalc();if(!lastAward)return;let h=JSON.parse(localStorage.getItem('avp_history')||'[]');h.unshift(lastAward);localStorage.setItem('avp_history',JSON.stringify(h.slice(0,100)));renderHistory()};
+const airports={SEA:[47.4502,-122.3088],DOH:[25.2731,51.6081],JNB:[-26.1367,28.2411],DFW:[32.8998,-97.0403],MIA:[25.7959,-80.287],LHR:[51.47,-0.4543],JFK:[40.6413,-73.7781],LAX:[33.9416,-118.4085],SFO:[37.6213,-122.379],ATL:[33.6407,-84.4277],ORD:[41.9742,-87.9073],DXB:[25.2532,55.3657],CDG:[49.0097,2.5479],FRA:[50.0379,8.5622],TLH:[30.3965,-84.3508],TNA:[36.8572,117.215],CAI:[30.1219,31.4056]};
+let segs=[{from:'SEA',to:'DOH'},{from:'DOH',to:'JNB'}];
+function segmentUI(){ $('segments').innerHTML=segs.map((s,i)=>`<div class="segment"><div><label>From airport</label><input data-i="${i}" data-k="from" value="${s.from}" placeholder="SEA"></div><div><label>To airport</label><input data-i="${i}" data-k="to" value="${s.to}" placeholder="DOH"></div><div><label>Distance override (mi)</label><input data-i="${i}" data-k="distance" type="number" placeholder="Auto" value="${s.distance||''}"></div><button class="danger" data-del="${i}" aria-label="Remove segment">×</button><div class="grid wide" style="gap:8px"><div><label>From lat, lon (optional)</label><input data-i="${i}" data-k="fromCoord" placeholder="47.4502, -122.3088" value="${s.fromCoord||''}"></div><div><label>To lat, lon (optional)</label><input data-i="${i}" data-k="toCoord" placeholder="25.2731, 51.6081" value="${s.toCoord||''}"></div></div></div>`).join('');
+$('segments').querySelectorAll('input').forEach(inp=>inp.onchange=()=>{segs[+inp.dataset.i][inp.dataset.k]=inp.value});
+$('segments').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{segs.splice(+b.dataset.del,1);segmentUI()})}
+$('addSegment').onclick=()=>{segs.push({from:'',to:''});segmentUI()};
+function coord(code,custom){if(custom){let a=custom.split(',').map(Number);if(a.length===2&&a.every(Number.isFinite))return a}return airports[(code||'').trim().toUpperCase()]||null}
+function hav(a,b){const r=x=>x*Math.PI/180,lat1=r(a[0]),lat2=r(b[0]),dlat=r(b[0]-a[0]),dlon=r(b[1]-a[1]);const x=Math.sin(dlat/2)**2+Math.cos(lat1)*Math.cos(lat2)*Math.sin(dlon/2)**2;return 3958.7613*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
+$('calcDistance').onclick=()=>{let total=0,missing=[];segs.forEach((s,i)=>{let d=Number(s.distance);if(d>0){total+=d;return}let a=coord(s.from,s.fromCoord),b=coord(s.to,s.toCoord);if(a&&b)total+=hav(a,b);else missing.push(`${s.from||'?'}–${s.to||'?'} (segment ${i+1})`)});$('distanceResult').innerHTML=`<b>${fmt(total)} miles</b> total great-circle distance across ${segs.length} segment(s). ${missing.length?'Missing coordinates: '+missing.join(', ')+'. Add coordinates or a distance override.':'All segments calculated.'}`};
+segmentUI();
+$('calcTransfer').onclick=()=>{let needed=num('targetMiles'),ratio=num('ratio'),bonus=num('bonus')/100,fee=num('transferFee'),pv=num('pointValue')/100;if(!ratio){$('transferResult').innerHTML='Enter a valid transfer ratio.';return}let points=needed/(ratio*(1+bonus)),cost=points*pv+fee;$('transferResult').innerHTML=`<small>${$('program').value||'TRANSFER'}</small><div class="big">${fmt(Math.ceil(points))} bank points</div><div class="metrics"><div class="metric"><small>Bonus miles</small><b>${fmt(needed*bonus/(1+bonus))}</b></div><div class="metric"><small>Implied point value</small><b>${usd(cost)}</b></div><div class="metric"><small>Bonus applied</small><b>${(bonus*100).toFixed(1)}%</b></div></div><p style="color:#d8e9ff">Estimated points required for ${fmt(needed)} airline miles, at ${ratio}:1 plus bonus.</p>`};
+$('calcEarn').onclick=()=>{let base=$('earningModel').value==='revenue'?num('eligibleSpend')*num('revRate'):num('flightDistance')*num('partnerRate')/100;let earned=base*(1+num('eliteBonus')/100)+num('fixedBonus');$('earnResult').innerHTML=`<small>${$('earnProgram').value.toUpperCase()}</small><div class="big">${fmt(Math.round(earned))} miles / points</div><div class="metrics"><div class="metric"><small>Base estimate</small><b>${fmt(Math.round(base))}</b></div><div class="metric"><small>Elite bonus</small><b>${num('eliteBonus').toFixed(0)}%</b></div><div class="metric"><small>Fixed bonus</small><b>${fmt(num('fixedBonus'))}</b></div></div><p style="color:#d8e9ff">Only the selected earning model is used: revenue-based or distance / booking-class. Confirm the carrier's current rules for elite bonuses and qualifying metrics.</p>`};
+function renderHistory(){let h=JSON.parse(localStorage.getItem('avp_history')||'[]');$('historyRows').innerHTML=h.length?h.map(x=>`<tr><td>${new Date(x.date).toLocaleDateString()}</td><td>${usd(x.cash)}</td><td>${fmt(x.miles)}</td><td>${usd(x.fees)}</td><td>${x.netValue.toFixed(2)}¢</td></tr>`).join(''):'<tr><td colspan="5" class="note">No saved comparisons yet.</td></tr>'}
+$('exportCsv').onclick=()=>{let h=JSON.parse(localStorage.getItem('avp_history')||'[]');let rows=[['Date','Cash USD','Award Miles','Fees USD','Net Value Cents','Earned Miles'],...h.map(x=>[x.date,x.cash,x.miles,x.fees,x.netValue,x.earned])];let csv=rows.map(r=>r.join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='award-value-pro-history.csv';a.click();URL.revokeObjectURL(a.href)};
+$('clearHistory').onclick=()=>{if(confirm('Delete all locally saved comparisons?')){localStorage.removeItem('avp_history');renderHistory()}};
+renderHistory();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
